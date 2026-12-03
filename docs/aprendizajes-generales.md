@@ -165,6 +165,56 @@ De un vistazo: **cuánto diferían en promedio** y **cuán dispersos eran intern
 
 ---
 
+## Teoría de la información y lenguaje
+
+### Comprimir bien es entender — el teorema de codificación de fuente
+
+#### De dónde sale
+
+**Claude Shannon**, "A Mathematical Theory of Communication" (*Bell System Technical Journal*, 1948). Es uno de los pocos campos científicos con un único documento de origen: el artículo no inaugura un programa de investigación, lo entrega casi completo — entropía, capacidad de canal, el bit como unidad y el teorema de codificación de fuente.
+
+Shannon trabajaba en Bell Labs sobre un problema de ingeniería telefónica: cuánta información puede pasar por un cable. La respuesta resultó ser una teoría general de lo que es la información, aplicable al lenguaje, a la genética y a la percepción.
+
+#### Las tres cantidades, en una línea cada una
+
+- **Surprisal** de un evento: `−log P(evento)`. Cuánto sorprende algo que tenía probabilidad P. Un evento seguro no sorprende (surprisal 0); un evento improbable sorprende mucho.
+- **Entropía cruzada**: la surprisal **promedio** cuando se predice con un modelo que no es la realidad. Es la función de costo que minimiza el entrenamiento de un modelo de lenguaje.
+- **Perplejidad**: esa misma entropía cruzada con el logaritmo deshecho, o sea devuelta a la escala de "entre cuántas opciones equiprobables se estaba dudando".
+
+Medidas en **bits** cuando el logaritmo es de base 2, y en **nats** cuando es natural. Son la misma cantidad en dos varas distintas, con un factor de conversión de 1,4427.
+
+#### La identidad central
+
+> **La entropía en bits es la cantidad mínima promedio de bits necesaria para codificar un mensaje.**
+
+Eso es el teorema de codificación de fuente, y no es una analogía: es un límite exacto, alcanzable en la práctica mediante **codificación aritmética**. Si un modelo asigna probabilidades a un texto con una entropía cruzada de 4,6 bits por palabra, entonces ese texto se puede comprimir a 4,6 bits por palabra con ese modelo, y **no mejor**.
+
+#### Por qué un modelo de lenguaje es un compresor
+
+El puente es que **una distribución de probabilidad es un código**. Asignar probabilidades altas a lo esperable equivale a asignarle códigos cortos, exactamente como el código Morse le da un punto solo a la *e* y cuatro signos a la *q*. Entonces:
+
+- Un **modelo que predice mejor** asigna más probabilidad a lo que efectivamente aparece.
+- Más probabilidad significa menos bits para codificarlo.
+- Menos bits significa mejor compresión.
+
+De donde sale la identidad que reordena el campo: **modelar lenguaje y comprimir texto son el mismo problema.** Un modelo de lenguaje *es* un compresor, y un compresor óptimo *es* un modelo de lenguaje.
+
+#### Consecuencias
+
+**El premio Hutter.** Un concurso que paga por comprimir un fragmento fijo de Wikipedia, fundado sobre la premisa explícita de que comprimir bien es una medida de comprensión. No es una metáfora motivacional: es la traducción operativa del teorema.
+
+**Bits por carácter (BPC).** Una métrica para evaluar modelos de lenguaje que, a diferencia de la perplejidad por token, no depende de cómo el modelo segmente las palabras. Dos modelos con tokenizadores distintos no tienen perplejidades comparables, pero sí BPC comparables, porque los caracteres del texto son los mismos para todos.
+
+**La complejidad de Kolmogorov.** La contraparte algorítmica, desarrollada independientemente por **Kolmogorov**, **Solomonoff** y **Chaitin**: la información contenida en un objeto es el largo del programa más corto que lo produce. Donde Shannon mide información sobre distribuciones de probabilidad, Kolmogorov la mide sobre objetos individuales. Es la formalización más fuerte de "comprimir es entender", y es incomputable.
+
+**El vínculo histórico con la tarea cloze.** En 1951 Shannon estimó la entropía del inglés escrito con un **experimento conductual**: sujetos humanos adivinando la letra siguiente de un texto parcialmente tapado. Le dio del orden de 1 bit por carácter. Es decir que el límite de compresión del lenguaje se midió por primera vez con una tarea de completamiento, no con un modelo computacional. La tarea cloze de la psicolingüística y la medida de entropía de la teoría de la información son, históricamente, el mismo experimento.
+
+#### La versión corta
+
+Predecir, comprimir y entender son tres nombres de la misma capacidad. Un sistema que anticipa bien lo que viene necesita menos información para registrarlo, y necesitar poca información para registrar algo es, operacionalmente, haberlo comprendido. Shannon convirtió esa intuición en un teorema con un número exacto.
+
+---
+
 ## Modelos cognitivos del lenguaje
 
 ### Phonemic / Phonological Output Buffer (Buffer fonológico de salida)
